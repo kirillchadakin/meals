@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+:root {
+  font-family: system-ui, ui-sans-serif, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+}
+
+@layer components {
+  .app-header {
+    --gutter: 0.75rem;
+    --header-padding: 0.625rem;
+    padding: calc(var(--header-padding) + env(safe-area-inset-top, 0px))
+      calc(var(--gutter) + env(safe-area-inset-right, 0px))
+      var(--header-padding)
+      calc(var(--gutter) + env(safe-area-inset-left, 0px));
+  }
+
+  .app-main {
+    --gutter: 0.5rem;
+    padding: var(--gutter)
+      calc(var(--gutter) + env(safe-area-inset-right, 0px))
+      calc(var(--gutter) + env(safe-area-inset-bottom, 0px))
+      calc(var(--gutter) + env(safe-area-inset-left, 0px));
+  }
+
+  .settings-backdrop {
+    padding-top: max(0.75rem, env(safe-area-inset-top, 0px));
+    padding-right: max(0.75rem, env(safe-area-inset-right, 0px));
+    padding-bottom: max(0.75rem, env(safe-area-inset-bottom, 0px));
+    padding-left: max(0.75rem, env(safe-area-inset-left, 0px));
+  }
+
+  @media (width >= 40rem) {
+    .app-header {
+      --gutter: 1rem;
+      --header-padding: 0.75rem;
+    }
+
+    .app-main {
+      --gutter: 0.75rem;
+    }
+  }
+
+  @media (width >= 48rem) {
+    .app-main {
+      --gutter: 1rem;
+    }
+  }
+}
